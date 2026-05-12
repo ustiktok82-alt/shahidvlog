@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>ShahidVlog.com — Pakistan's #1 Vlogger</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Montserrat:wght@300;400;600;700;900&family=Noto+Nastaliq+Urdu:wght@400;700&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --red:#ff2d2d;
+  --red-dark:#cc0000;
+  --gold:#ffd700;
+  --dark:#0a0a0a;
+  --dark2:#141414;
+  --dark3:#1e1e1e;
+  --gray:#888;
+  --light:#f5f5f5;
+  --white:#ffffff;
+  --font-display:'Bebas Neue',sans-serif;
+  --font-body:'Montserrat',sans-serif;
+  --font-urdu:'Noto Nastaliq Urdu',serif;
+}
+
+html{scroll-behavior:smooth}
+body{background:var(--dark);color:var(--white);font-family:var(--font-body);overflow-x:hidden}
+
+/* SCROLLBAR */
+::-webkit-scrollbar{width:4px}
+::-webkit-scrollbar-track{background:var(--dark)}
+::-webkit-scrollbar-thumb{background:var(--red)}
+
+/* ===== PRELOADER ===== */
+#loader{
+  position:fixed;inset:0;background:var(--dark);z-index:9999;
+  display:flex;align-items:center;justify-content:center;flex-direction:column;gap:1rem;
+  transition:opacity 0.5s 0.3s, visibility 0.5s 0.3s;
+}
+#loader.hide{opacity:0;visibility:hidden}
+.loader-logo{font-family:var(--font-display);font-size:3rem;color:var(--white);letter-spacing:4px}
+.loader-logo span{color:var(--red)}
+.loader-bar{width:200px;height:2px;background:#222;overflow:hidden;border-radius:2px}
+.loader-bar-fill{height:100%;background:var(--red);width:0%;animation:load 1.2s ease forwards}
+@keyframes load{to{width:100%}}
+
+/* ===== NAV ===== */
+nav{
+  position:fixed;top:0;width:100%;z-index:100;
+  background:linear-gradient(to bottom,rgba(0,0,0,0.95),transparent);
+  padding:1.25rem 2rem;
+  display:flex;align-items:center;justify-content:space-between;
+  transition:background 0.3s;
+}
+nav.scrolled{background:rgba(10,10,10,0.98);border-bottom:1px solid #1e1e1e}
+
+.nav-logo{font-family:var(--font-display);font-size:1.8rem;letter-spacing:3px;text-decoration:none;color:var(--white)}
+.nav-logo span{color:var(--red)}
+
+.nav-links{display:flex;gap:2rem;list-style:none;align-items:center}
+.nav-links a{font-size:0.75rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;color:#ccc;text-decoration:none;transition:color 0.2s}
+.nav-links a:hover{color:var(--red)}
+
+.nav-cta{
+  background:var(--red);color:var(--white)!important;
+  padding:0.6rem 1.5rem;border-radius:2px;
+  font-size:0.7rem!important;letter-spacing:0.1em!important;
+}
+.nav-cta:hover{background:var(--red-dark)!important}
+
+/* ===== HERO ===== */
+.hero{
+  min-height:100vh;position:relative;
+  display:flex;align-items:center;justify-content:center;
+  text-align:center;overflow:hidden;
+  background:var(--dark);
+}
+
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 80% 60% at 50% 0%, rgba(255,45,45,0.15) 0%, transparent 60%),
+    radial-gradient(ellipse 50% 40% at 80% 80%, rgba(255,215,0,0.05) 0%, transparent 50%);
+}
+
+.hero-grid{
+  position:absolute;inset:0;opacity:0.04;
+  background-image:linear-gradient(rgba(255,255,255,0.5) 1px, transparent 1px),
+                   linear-gradient(90deg, rgba(255,255,255,0.5) 1px, transparent 1px);
+  background-size:60px 60px;
+}
+
+.hero-content{position:relative;z-index:2;padding:0 1.5rem;max-width:900px}
+
+.hero-badge{
+  display:inline-flex;align-items:center;gap:0.5rem;
+  background:rgba(255,45,45,0.15);border:1px solid rgba(255,45,45,0.4);
+  color:var(--red);padding:0.4rem 1rem;border-radius:100px;
+  font-size:0.7rem;font-weight:700;letter-spacing:0.15em;text-transform:uppercase;
+  margin-bottom:2rem;
+  animation:fadeDown 0.8s ease both;
+}
+.live-dot{width:8px;height:8px;background:var(--red);border-radius:50%;animation:pulse 1.5s infinite}
+@keyframes pulse{0%,100%{opacity:1;transform:scale(1)}50%{opacity:0.5;transform:scale(1.3)}}
+
+.hero h1{
+  font-family:var(--font-display);
+  font-size:clamp(3.5rem,10vw,8rem);
+  line-height:0.9;
+  letter-spacing:6px;
+  margin-bottom:1.5rem;
+  animation:fadeUp 0.8s 0.2s ease both;
+}
+.hero h1 .red{color:var(--red)}
+.hero h1 .outline{-webkit-text-stroke:2px var(--white);color:transparent}
+
+.hero-sub{
+  font-family:var(--font-urdu);
+  font-size:1.2rem;
+  color:#bbb;
+  direction:rtl;
+  margin-bottom:0.75rem;
+  animation:fadeUp 0.8s 0.35s ease both;
+}
+.hero-tagline{
+  font-size:0.9rem;color:#888;letter-spacing:0.1em;
+  margin-bottom:3rem;
+  animation:fadeUp 0.8s 0.45s ease both;
+}
+
+.hero-btns{display:flex;gap:1rem;justify-content:center;flex-wrap:wrap;animation:fadeUp 0.8s 0.55s ease both}
+
+.btn-red{
+  background:var(--red);color:var(--white);
+  padding:1rem 2.5rem;border:none;cursor:pointer;
+  font-family:var(--font-body);font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:background 0.2s,transform 0.2s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-red:hover{background:var(--red-dark);transform:translateY(-2px)}
+
+.btn-ghost{
+  background:transparent;color:var(--white);
+  padding:1rem 2.5rem;border:1px solid rgba(255,255,255,0.25);cursor:pointer;
+  font-family:var(--font-body);font-size:0.8rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  text-decoration:none;border-radius:2px;
+  transition:border-color 0.2s,transform 0.2s;
+  display:inline-flex;align-items:center;gap:0.5rem;
+}
+.btn-ghost:hover{border-color:var(--white);transform:translateY(-2px)}
+
+/* STATS BAR */
+.stats-bar{
+  position:absolute;bottom:0;left:0;right:0;
+  background:rgba(20,20,20,0.9);backdrop-filter:blur(20px);
+  border-top:1px solid #222;
+  display:grid;grid-template-columns:repeat(4,1fr);
+  animation:fadeUp 0.8s 0.7s ease both;
+}
+.stat-item{
+  padding:1.5rem;text-align:center;
+  border-right:1px solid #222;
+}
+.stat-item:last-child{border-right:none}
+.stat-num{
+  font-family:var(--font-display);font-size:2rem;
+  color:var(--white);letter-spacing:2px;display:block;
+}
+.stat-num span{color:var(--red)}
+.stat-label{font-size:0.65rem;color:var(--gray);letter-spacing:0.12em;text-transform:uppercase;margin-top:0.25rem}
+
+/* ===== SECTIONS ===== */
+section{padding:6rem 2rem}
+.container{max-width:1100px;margin:0 auto}
+
+.section-label{
+  font-size:0.65rem;letter-spacing:0.25em;text-transform:uppercase;
+  color:var(--red);font-weight:700;margin-bottom:0.75rem;
+}
+.section-title{
+  font-family:var(--font-display);font-size:clamp(2.5rem,5vw,4rem);
+  letter-spacing:3px;line-height:1;margin-bottom:1.5rem;
+}
+.section-title span{color:var(--red)}
+
+/* ===== ABOUT ===== */
+.about{background:var(--dark2)}
+.about-grid{display:grid;grid-template-columns:1fr 1fr;gap:5rem;align-items:center}
+
+.about-visual{position:relative}
+.vlog-card{
+  background:var(--dark3);border:1px solid #2a2a2a;border-radius:6px;
+  overflow:hidden;position:relative;
+}
+.vlog-card-top{
+  background:linear-gradient(135deg, #1a1a1a, #0a0a0a);
+  height:220px;display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.vlog-card-top::before{
+  content:'';position:absolute;inset:0;
+  background:radial-gradient(circle at 50% 50%, rgba(255,45,45,0.2),transparent 70%);
+}
+.play-btn{
+  width:70px;height:70px;border-radius:50%;
+  background:var(--red);border:3px solid rgba(255,255,255,0.2);
+  display:flex;align-items:center;justify-content:center;
+  font-size:1.5rem;cursor:pointer;position:relative;z-index:1;
+  transition:transform 0.2s;
+}
+.play-btn:hover{transform:scale(1.1)}
+.vlog-card-body{padding:1.25rem}
+.vlog-card-body h4{font-size:0.9rem;font-weight:700;margin-bottom:0.5rem}
+.vlog-card-body p{font-size:0.75rem;color:var(--gray)}
+.vlog-card-footer{
+  padding:0.75rem 1.25rem;border-top:1px solid #2a2a2a;
+  display:flex;justify-content:space-between;align-items:center;
+}
+.views{font-size:0.7rem;color:var(--gray)}
+.views span{color:var(--red);font-weight:700}
+
+.floating-badge{
+  position:absolute;top:-1rem;right:-1rem;
+  background:var(--gold);color:#000;
+  padding:0.5rem 1rem;border-radius:100px;
+  font-size:0.7rem;font-weight:900;letter-spacing:0.05em;
+  transform:rotate(8deg);
+  box-shadow:0 4px 20px rgba(255,215,0,0.3);
+}
+
+.about-text p{color:#aaa;line-height:2;margin-bottom:1.5rem;font-size:0.95rem}
+.about-text p.urdu{font-family:var(--font-urdu);direction:rtl;font-size:1rem}
+
+.skills-list{display:flex;flex-wrap:wrap;gap:0.5rem;margin-top:1.5rem}
+.skill-tag{
+  background:#1e1e1e;border:1px solid #2a2a2a;
+  color:#ccc;font-size:0.7rem;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;
+  padding:0.4rem 1rem;border-radius:2px;
+}
+
+/* ===== MONETIZATION ===== */
+.monetize{background:var(--dark)}
+
+.earn-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+
+.earn-card{
+  background:var(--dark2);border:1px solid #1e1e1e;border-radius:4px;
+  padding:2rem;position:relative;overflow:hidden;
+  transition:transform 0.3s,border-color 0.3s;
+  cursor:default;
+}
+.earn-card:hover{transform:translateY(-6px);border-color:var(--red)}
+.earn-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:var(--red);transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s;
+}
+.earn-card:hover::before{transform:scaleX(1)}
+
+.earn-icon{font-size:2.5rem;margin-bottom:1.25rem}
+.earn-card h3{font-family:var(--font-display);font-size:1.4rem;letter-spacing:2px;margin-bottom:0.75rem}
+.earn-card p{font-size:0.82rem;color:#888;line-height:1.8}
+.earn-card .earn-amount{
+  display:inline-block;margin-top:1.25rem;
+  font-family:var(--font-display);font-size:1.2rem;letter-spacing:2px;
+  color:var(--gold);
+}
+
+/* FEATURED EARN */
+.earn-card.featured{
+  background:linear-gradient(135deg, #1a0a0a, #0a0a0a);
+  border-color:rgba(255,45,45,0.3);
+}
+.earn-card.featured::before{transform:scaleX(1)}
+
+/* ===== SPONSOR SECTION ===== */
+.sponsors{background:var(--dark2)}
+
+.sponsor-intro{
+  display:grid;grid-template-columns:1fr 1fr;gap:4rem;align-items:center;margin-bottom:4rem;
+}
+
+.sponsor-form-card{
+  background:var(--dark3);border:1px solid #2a2a2a;border-radius:6px;
+  padding:2.5rem;
+}
+.sponsor-form-card h3{
+  font-family:var(--font-display);font-size:2rem;letter-spacing:3px;margin-bottom:0.5rem;
+}
+.sponsor-form-card p{color:#888;font-size:0.85rem;margin-bottom:2rem;line-height:1.8}
+
+.form-group{margin-bottom:1.25rem}
+.form-group label{display:block;font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:#888;margin-bottom:0.5rem}
+.form-group input,
+.form-group select,
+.form-group textarea{
+  width:100%;background:#111;border:1px solid #2a2a2a;color:var(--white);
+  padding:0.85rem 1rem;border-radius:3px;
+  font-family:var(--font-body);font-size:0.85rem;
+  outline:none;transition:border-color 0.2s;
+}
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus{border-color:var(--red)}
+.form-group textarea{resize:vertical;min-height:100px}
+.form-group select option{background:#111}
+.form-row{display:grid;grid-template-columns:1fr 1fr;gap:1rem}
+
+.packages-grid{display:flex;flex-direction:column;gap:1rem}
+.pkg{
+  background:var(--dark);border:1px solid #1e1e1e;border-radius:4px;
+  padding:1.25rem 1.5rem;
+  display:flex;justify-content:space-between;align-items:center;
+  transition:border-color 0.2s;cursor:pointer;
+}
+.pkg:hover{border-color:var(--red)}
+.pkg.popular{border-color:rgba(255,215,0,0.4)}
+.pkg-name{font-family:var(--font-display);font-size:1.2rem;letter-spacing:2px}
+.pkg-badge{
+  font-size:0.6rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;
+  background:var(--gold);color:#000;padding:0.2rem 0.6rem;border-radius:2px;margin-left:0.5rem;
+}
+.pkg-desc{font-size:0.75rem;color:#888;margin-top:0.25rem}
+.pkg-price{text-align:right}
+.pkg-price .price{font-family:var(--font-display);font-size:1.5rem;color:var(--white);letter-spacing:2px}
+.pkg-price .per{font-size:0.65rem;color:var(--gray);display:block}
+
+/* ===== VIDEOS SECTION ===== */
+.videos{background:var(--dark)}
+.videos-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+
+.video-thumb{
+  background:var(--dark2);border-radius:4px;overflow:hidden;
+  border:1px solid #1e1e1e;cursor:pointer;
+  transition:transform 0.3s;
+}
+.video-thumb:hover{transform:scale(1.02)}
+.thumb-img{
+  height:160px;background:linear-gradient(135deg,#1a1a1a,#0d0d0d);
+  display:flex;align-items:center;justify-content:center;position:relative;
+  font-size:3rem;
+}
+.thumb-duration{
+  position:absolute;bottom:8px;right:8px;
+  background:rgba(0,0,0,0.8);color:var(--white);
+  font-size:0.65rem;font-weight:700;padding:0.2rem 0.5rem;border-radius:2px;
+}
+.thumb-views-badge{
+  position:absolute;top:8px;left:8px;
+  background:var(--red);color:var(--white);
+  font-size:0.6rem;font-weight:700;letter-spacing:0.05em;text-transform:uppercase;
+  padding:0.2rem 0.5rem;border-radius:2px;
+}
+.video-info{padding:1rem}
+.video-info h4{font-size:0.85rem;font-weight:700;margin-bottom:0.5rem;line-height:1.5}
+.video-info .meta{font-size:0.7rem;color:var(--gray)}
+
+/* ===== TESTIMONIALS ===== */
+.testimonials{background:var(--dark2)}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin-top:3rem}
+.testi-card{
+  background:var(--dark);border:1px solid #1e1e1e;border-radius:4px;
+  padding:1.75rem;position:relative;
+}
+.testi-card::before{
+  content:'"';position:absolute;top:-0.5rem;left:1.5rem;
+  font-family:var(--font-display);font-size:4rem;color:var(--red);line-height:1;
+}
+.testi-text{font-size:0.85rem;color:#aaa;line-height:1.9;margin-bottom:1.25rem;margin-top:1rem}
+.testi-author{display:flex;align-items:center;gap:0.75rem}
+.testi-avatar{
+  width:40px;height:40px;border-radius:50%;
+  display:flex;align-items:center;justify-content:center;
+  font-weight:700;font-size:0.9rem;color:var(--white);
+  flex-shrink:0;
+}
+.testi-name{font-size:0.8rem;font-weight:700}
+.testi-role{font-size:0.7rem;color:var(--gray)}
+.testi-stars{color:var(--gold);font-size:0.8rem;margin-bottom:0.25rem}
+
+/* ===== CONTACT / CTA ===== */
+.cta-section{
+  background:linear-gradient(135deg, #1a0000, #0a0a0a);
+  border-top:1px solid rgba(255,45,45,0.2);
+  border-bottom:1px solid rgba(255,45,45,0.2);
+  text-align:center;padding:6rem 2rem;
+}
+.cta-section .section-title{font-size:clamp(2.5rem,6vw,5rem)}
+
+.contact-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1.5rem;margin:3rem 0}
+.contact-card{
+  background:rgba(255,255,255,0.03);border:1px solid #1e1e1e;border-radius:4px;
+  padding:2rem;text-align:center;transition:border-color 0.2s;cursor:pointer;
+}
+.contact-card:hover{border-color:var(--red)}
+.contact-icon{font-size:2rem;margin-bottom:1rem}
+.contact-card h4{font-family:var(--font-display);font-size:1.2rem;letter-spacing:2px;margin-bottom:0.5rem}
+.contact-card p{font-size:0.8rem;color:#888}
+.contact-card a{color:var(--red);text-decoration:none;font-size:0.85rem;font-weight:600}
+
+/* ===== FOOTER ===== */
+footer{
+  background:#050505;border-top:1px solid #111;
+  padding:3rem 2rem;
+}
+.footer-inner{max-width:1100px;margin:0 auto;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:2rem}
+.footer-logo{font-family:var(--font-display);font-size:1.5rem;letter-spacing:3px}
+.footer-logo span{color:var(--red)}
+.footer-tagline{font-size:0.75rem;color:var(--gray);margin-top:0.25rem;font-family:var(--font-urdu);direction:rtl}
+.footer-links{display:flex;gap:2rem}
+.footer-links a{font-size:0.7rem;font-weight:700;letter-spacing:0.1em;text-transform:uppercase;color:var(--gray);text-decoration:none;transition:color 0.2s}
+.footer-links a:hover{color:var(--red)}
+.footer-copy{font-size:0.7rem;color:#333;width:100%;text-align:center;margin-top:1rem}
+
+/* ANIMATIONS */
+@keyframes fadeUp{from{opacity:0;transform:translateY(30px)}to{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{from{opacity:0;transform:translateY(-20px)}to{opacity:1;transform:translateY(0)}}
+
+.reveal{opacity:0;transform:translateY(30px);transition:opacity 0.7s,transform 0.7s}
+.reveal.visible{opacity:1;transform:none}
+
+/* RESPONSIVE */
+@media(max-width:768px){
+  .about-grid,.sponsor-intro,.earn-grid,.videos-grid,.testi-grid,.contact-grid{grid-template-columns:1fr}
+  .stats-bar{grid-template-columns:1fr 1fr}
+  .stat-item:nth-child(2){border-right:none}
+  .nav-links{display:none}
+  .form-row{grid-template-columns:1fr}
+}
+</style>
+</head>
+<body>
+
+<!-- LOADER -->
+<div id="loader">
+  <div class="loader-logo">SHAHID<span>VLOG</span>.COM</div>
+  <div class="loader-bar"><div class="loader-bar-fill"></div></div>
+</div>
+
+<!-- NAV -->
+<nav id="navbar">
+  <a href="#" class="nav-logo">SHAHID<span>VLOG</span>.COM</a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#earn">Earnings</a></li>
+    <li><a href="#videos">Videos</a></li>
+    <li><a href="#sponsors">Sponsor Me</a></li>
+    <li><a href="#contact">Contact</a></li>
+    <li><a href="#sponsors" class="nav-cta">🤝 Partner With Me</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">
+      <span class="live-dot"></span>
+      Pakistan's Top Lifestyle Vlogger
+    </div>
+    <h1>SHAHID<br><span class="outline">VLOG</span><span class="red">.COM</span></h1>
+    <p class="hero-sub">زندگی کی کہانیاں، ایک وائلاگ میں</p>
+    <p class="hero-tagline">Real Stories · Real Pakistan · Real Earnings</p>
+    <div class="hero-btns">
+      <a href="#videos" class="btn-red">▶ Watch Latest Vlogs</a>
+      <a href="#sponsors" class="btn-ghost">💼 Sponsor My Channel</a>
+    </div>
+  </div>
+  <div class="stats-bar">
+    <div class="stat-item">
+      <span class="stat-num">1.2<span>M</span></span>
+      <div class="stat-label">YouTube Subscribers</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">850<span>K</span></span>
+      <div class="stat-label">Instagram Followers</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">45<span>M+</span></span>
+      <div class="stat-label">Total Views</div>
+    </div>
+    <div class="stat-item">
+      <span class="stat-num">3<span>+</span></span>
+      <div class="stat-label">Years Vlogging</div>
+    </div>
+  </div>
+</section>
+
+<!-- ABOUT -->
+<section class="about" id="about">
+  <div class="container">
+    <div class="about-grid">
+      <div class="about-visual reveal">
+        <div class="floating-badge">⭐ Verified Creator</div>
+        <div class="vlog-card">
+          <div class="vlog-card-top">
+            <div class="play-btn">▶</div>
+          </div>
+          <div class="vlog-card-body">
+            <h4>Latest Vlog — Lahore Street Food Tour 🍜</h4>
+            <p>Exploring the best food streets of Lahore with my crew...</p>
+          </div>
+          <div class="vlog-card-footer">
+            <span class="views">👁 <span>2.4M</span> views this month</span>
+            <span style="font-size:0.7rem;color:#ffd700">★★★★★</span>
+          </div>
+        </div>
+      </div>
+      <div class="about-text reveal">
+        <p class="section-label">About Shahid</p>
+        <h2 class="section-title">PAKISTAN'S<br><span>REAL</span> VLOGGER</h2>
+        <p class="urdu">میں شاہد ہوں — لاہور سے تعلق رکھنے والا وائلاگر جو پاکستان کی اصل زندگی، سفر اور کھانے کو دنیا تک پہنچاتا ہے۔</p>
+        <p>I document real Pakistani life — street food, travel adventures, family moments, and cultural experiences that millions connect with. My content is authentic, engaging, and reaches audiences across Pakistan and the diaspora worldwide.</p>
+        <div class="skills-list">
+          <span class="skill-tag">🎬 Lifestyle</span>
+          <span class="skill-tag">✈️ Travel</span>
+          <span class="skill-tag">🍜 Food</span>
+          <span class="skill-tag">👨‍👩‍👧 Family</span>
+          <span class="skill-tag">🏙️ City Life</span>
+          <span class="skill-tag">💪 Fitness</span>
+        </div>
+        <a href="#sponsors" class="btn-red" style="margin-top:2rem;display:inline-flex">📩 Invite Me for Collaboration</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- EARNINGS / MONETIZATION -->
+<section class="monetize" id="earn">
+  <div class="container">
+    <p class="section-label reveal">How I Earn</p>
+    <h2 class="section-title reveal">MY <span>EARNING</span><br>STREAMS</h2>
+    <p class="reveal" style="color:#888;max-width:600px;font-size:0.9rem;line-height:1.9">Multiple income streams keep my content sustainable and high-quality. Brands that partner with me reach a highly engaged, loyal Pakistani audience.</p>
+    <div class="earn-grid">
+      <div class="earn-card featured reveal">
+        <div class="earn-icon">🎬</div>
+        <h3>YOUTUBE ADS</h3>
+        <p>Google AdSense revenue from YouTube monetization — Pakistan, UAE & UK traffic with strong CPM rates.</p>
+        <span class="earn-amount">PKR 80K–200K / month</span>
+      </div>
+      <div class="earn-card reveal">
+        <div class="earn-icon">🤝</div>
+        <h3>BRAND DEALS</h3>
+        <p>Dedicated sponsorships, product integrations, and brand campaigns woven naturally into my vlogs.</p>
+        <span class="earn-amount">Per Deal: Negotiable</span>
+      </div>
+      <div class="earn-card reveal">
+        <div class="earn-icon">📱</div>
+        <h3>INSTAGRAM / TIKTOK</h3>
+        <p>Paid promotions, reels sponsorships, and story shoutouts across 850K+ engaged followers.</p>
+        <span class="earn-amount">PKR 30K–80K / post</span>
+      </div>
+      <div class="earn-card reveal">
+        <div class="earn-icon">🏪</div>
+        <h3>AFFILIATE MARKETING</h3>
+        <p>Commission-based promotions for apps, services, and products with tracked referral links.</p>
+        <span class="earn-amount">5–20% Commission</span>
+      </div>
+      <div class="earn-card reveal">
+        <div class="earn-icon">👕</div>
+        <h3>MERCHANDISE</h3>
+        <p>ShahidVlog branded merchandise — hoodies, caps, mugs — loved by my community.</p>
+        <span class="earn-amount">Shop Coming Soon</span>
+      </div>
+      <div class="earn-card reveal">
+        <div class="earn-icon">🎤</div>
+        <h3>EVENT / APPEARANCE</h3>
+        <p>Paid appearances at brand events, product launches, and media campaigns across Pakistan.</p>
+        <span class="earn-amount">Per Event: Custom</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- VIDEOS -->
+<section class="videos" id="videos">
+  <div class="container">
+    <div style="display:flex;justify-content:space-between;align-items:flex-end;flex-wrap:wrap;gap:1rem">
+      <div>
+        <p class="section-label reveal">Content</p>
+        <h2 class="section-title reveal">LATEST <span>VLOGS</span></h2>
+      </div>
+      <a href="#" class="btn-ghost reveal" style="padding:0.75rem 1.5rem">▶ YouTube Channel →</a>
+    </div>
+    <div class="videos-grid">
+      <div class="video-thumb reveal">
+        <div class="thumb-img">🌃
+          <span class="thumb-duration">18:42</span>
+          <span class="thumb-views-badge">2.4M views</span>
+        </div>
+        <div class="video-info">
+          <h4>Lahore's Famous Food Street at Midnight!</h4>
+          <div class="meta">2 days ago · Lifestyle</div>
+        </div>
+      </div>
+      <div class="video-thumb reveal">
+        <div class="thumb-img">🏔️
+          <span class="thumb-duration">24:15</span>
+          <span class="thumb-views-badge">1.8M views</span>
+        </div>
+        <div class="video-info">
+          <h4>Road Trip to Hunza — Most Beautiful Place on Earth</h4>
+          <div class="meta">1 week ago · Travel</div>
+        </div>
+      </div>
+      <div class="video-thumb reveal">
+        <div class="thumb-img">👨‍👩‍👧
+          <span class="thumb-duration">31:08</span>
+          <span class="thumb-views-badge">3.1M views</span>
+        </div>
+        <div class="video-info">
+          <h4>A Day In My Life — Pakistani Family Vlog</h4>
+          <div class="meta">2 weeks ago · Family</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- SPONSOR FORM -->
+<section class="sponsors" id="sponsors">
+  <div class="container">
+    <p class="section-label reveal">Work With Me</p>
+    <h2 class="section-title reveal">SPONSOR <span>MY</span><br>CHANNEL</h2>
+    <p class="reveal" style="color:#888;margin-bottom:3rem;font-size:0.9rem;line-height:1.9;max-width:600px">Brands that partner with ShahidVlog get authentic exposure to millions of loyal Pakistani viewers. Fill the form below or contact me directly.</p>
+
+    <div class="sponsor-intro">
+      <!-- PACKAGES -->
+      <div class="reveal">
+        <h3 style="font-family:var(--font-display);font-size:1.5rem;letter-spacing:2px;margin-bottom:1.5rem">SPONSORSHIP <span style="color:var(--red)">PACKAGES</span></h3>
+        <div class="packages-grid">
+          <div class="pkg">
+            <div>
+              <div class="pkg-name">BASIC</div>
+              <div class="pkg-desc">Shoutout in 1 video + story post</div>
+            </div>
+            <div class="pkg-price">
+              <div class="price">PKR 50K</div>
+              <span class="per">per campaign</span>
+            </div>
+          </div>
+          <div class="pkg popular">
+            <div>
+              <div class="pkg-name">STANDARD <span class="pkg-badge">Popular</span></div>
+              <div class="pkg-desc">Dedicated video + 3 stories + reel</div>
+            </div>
+            <div class="pkg-price">
+              <div class="price" style="color:var(--gold)">PKR 150K</div>
+              <span class="per">per campaign</span>
+            </div>
+          </div>
+          <div class="pkg">
+            <div>
+              <div class="pkg-name">PREMIUM</div>
+              <div class="pkg-desc">Full integration + all platforms + event appearance</div>
+            </div>
+            <div class="pkg-price">
+              <div class="price">Custom</div>
+              <span class="per">contact me</span>
+            </div>
+          </div>
+        </div>
+        <div style="margin-top:2rem;background:#1a0a0a;border:1px solid rgba(255,45,45,0.2);border-radius:4px;padding:1.25rem">
+          <p style="font-size:0.8rem;color:#aaa;line-height:1.9">
+            ✅ 1.2M+ YouTube Subscribers<br>
+            ✅ Avg. 500K views per video<br>
+            ✅ 18–35 age group — high buying power<br>
+            ✅ Pakistan + UAE + UK audience<br>
+            ✅ Media Kit available on request
+          </p>
+        </div>
+      </div>
+
+      <!-- FORM -->
+      <div class="sponsor-form-card reveal">
+        <h3>GET IN <span style="color:var(--red)">TOUCH</span></h3>
+        <p>Send your collaboration request and I'll get back within 24 hours.</p>
+        <div class="form-group">
+          <label>Your Name</label>
+          <input type="text" placeholder="e.g. Ahmed Khan">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Company / Brand</label>
+            <input type="text" placeholder="Brand name">
+          </div>
+          <div class="form-group">
+            <label>Budget (PKR)</label>
+            <select>
+              <option>Under 50,000</option>
+              <option>50K – 150K</option>
+              <option>150K – 500K</option>
+              <option>500K+</option>
+            </select>
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" placeholder="brand@company.com">
+        </div>
+        <div class="form-group">
+          <label>Campaign Details</label>
+          <textarea placeholder="Tell me about your product, target audience, and what you need..."></textarea>
+        </div>
+        <button class="btn-red" style="width:100%;justify-content:center;font-size:0.85rem" onclick="alert('شکریہ! Your request has been sent. Shahid will contact you within 24 hours. ✅')">
+          📩 Send Collaboration Request
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section class="testimonials">
+  <div class="container">
+    <p class="section-label reveal">Social Proof</p>
+    <h2 class="section-title reveal">BRAND <span>REVIEWS</span></h2>
+    <div class="testi-grid">
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">ShahidVlog's audience trusted his recommendation immediately. Our product sold out in 3 days after his video. Best ROI we've seen from any influencer campaign in Pakistan.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#c8553d">ZK</div>
+          <div>
+            <div class="testi-name">Zara Khan</div>
+            <div class="testi-role">Marketing Head, FoodCo Pakistan</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Working with Shahid felt natural and authentic. He understood our brand, and his audience responded perfectly. We got 50K app downloads in one week — incredible reach.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#1a6b4a">AR</div>
+          <div>
+            <div class="testi-name">Ahmed Raza</div>
+            <div class="testi-role">CEO, TechStartup Lahore</div>
+          </div>
+        </div>
+      </div>
+      <div class="testi-card reveal">
+        <div class="testi-stars">★★★★★</div>
+        <p class="testi-text">Shahid's content is genuine and his community is loyal. Our clothing brand gained 20,000 new followers overnight after his post. Will definitely collaborate again.</p>
+        <div class="testi-author">
+          <div class="testi-avatar" style="background:#5a3a8a">FA</div>
+          <div>
+            <div class="testi-name">Fatima Aslam</div>
+            <div class="testi-role">Founder, StylePK Fashion</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- CTA -->
+<section class="cta-section" id="contact">
+  <div class="container">
+    <p class="section-label reveal">Ready to Collaborate?</p>
+    <h2 class="section-title reveal">LET'S BUILD<br><span>SOMETHING</span> BIG</h2>
+    <p class="reveal" style="color:#888;max-width:500px;margin:0 auto 3rem;font-size:0.9rem;line-height:1.9;font-family:var(--font-urdu);direction:rtl">مجھ سے رابطہ کریں — برانڈ ڈیل، ایونٹ یا کولیبوریشن کے لیے</p>
+
+    <div class="contact-grid">
+      <div class="contact-card reveal">
+        <div class="contact-icon">📧</div>
+        <h4>EMAIL</h4>
+        <p>Business inquiries</p>
+        <a href="mailto:shahid@shahidvlog.com">shahid@shahidvlog.com</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-icon">📱</div>
+        <h4>WHATSAPP</h4>
+        <p>Quick collaboration chat</p>
+        <a href="#">+92 300 000 0000</a>
+      </div>
+      <div class="contact-card reveal">
+        <div class="contact-icon">📸</div>
+        <h4>INSTAGRAM DM</h4>
+        <p>Brand partnerships</p>
+        <a href="#">@ShahidVlog</a>
+      </div>
+    </div>
+
+    <a href="#sponsors" class="btn-red" style="font-size:0.9rem;padding:1.25rem 3rem">🤝 Invite Me for Collaboration</a>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <div class="footer-logo">SHAHID<span>VLOG</span>.COM</div>
+      <div class="footer-tagline">پاکستان کی اصل زندگی</div>
+    </div>
+    <div class="footer-links">
+      <a href="#about">About</a>
+      <a href="#earn">Earnings</a>
+      <a href="#videos">Videos</a>
+      <a href="#sponsors">Sponsor</a>
+      <a href="#contact">Contact</a>
+    </div>
+  </div>
+  <p class="footer-copy">© 2026 ShahidVlog.com — All Rights Reserved · Made with ❤️ in Pakistan 🇵🇰</p>
+</footer>
+
+<script>
+// Loader
+window.addEventListener('load', () => {
+  setTimeout(() => {
+    document.getElementById('loader').classList.add('hide');
+  }, 1400);
+});
+
+// Nav scroll
+const navbar = document.getElementById('navbar');
+window.addEventListener('scroll', () => {
+  navbar.classList.toggle('scrolled', window.scrollY > 50);
+});
+
+// Reveal on scroll
+const reveals = document.querySelectorAll('.reveal');
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach((e, i) => {
+    if (e.isIntersecting) {
+      setTimeout(() => e.target.classList.add('visible'), i * 80);
+    }
+  });
+}, { threshold: 0.1 });
+reveals.forEach(el => observer.observe(el));
+</script>
+</body>
+</html>
